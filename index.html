@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="V6 Black Signals — Sistema de análise estatística para roleta com 24 critérios avançados">
+<title>V6 Black Signals — Análise Avançada de Roleta</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&family=Inter:wght@400;500;600&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{--green:#22c55e;--green-dark:#15803d;--gold:#FFD700;--bg:#060606;--card:#0d0d0d;}
+body{background:var(--bg);color:#fff;font-family:'Inter',sans-serif;overflow-x:hidden;}
+
+/* NAV */
+nav{display:flex;justify-content:space-between;align-items:center;padding:16px 24px;border-bottom:1px solid #111;position:sticky;top:0;background:#060606ee;backdrop-filter:blur(10px);z-index:100;}
+.logo{font-family:'Orbitron',monospace;font-size:16px;font-weight:900;letter-spacing:3px;}
+.logo span{color:var(--green);}
+.nav-cta{background:var(--green-dark);border:1px solid var(--green);color:#86efac;border-radius:8px;padding:8px 16px;font-size:11px;font-family:'Orbitron',monospace;font-weight:700;cursor:pointer;letter-spacing:1px;text-decoration:none;}
+
+/* HERO */
+.hero{text-align:center;padding:60px 20px 40px;max-width:700px;margin:0 auto;}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:#0a1a0a;border:1px solid #1a3a1a;border-radius:20px;padding:5px 14px;font-size:10px;color:var(--green);font-family:'Share Tech Mono',monospace;margin-bottom:20px;letter-spacing:2px;}
+.badge-dot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 1.5s ease-in-out infinite;}
+.hero h1{font-family:'Orbitron',monospace;font-size:clamp(24px,6vw,48px);font-weight:900;letter-spacing:3px;line-height:1.2;margin-bottom:16px;}
+.hero h1 span{color:var(--green);}
+.hero p{color:#888;font-size:16px;line-height:1.7;margin-bottom:32px;max-width:500px;margin-left:auto;margin-right:auto;}
+.hero-cta{display:inline-block;background:var(--green-dark);border:1px solid var(--green);color:#86efac;border-radius:12px;padding:16px 32px;font-family:'Orbitron',monospace;font-weight:700;font-size:12px;letter-spacing:2px;cursor:pointer;text-decoration:none;margin-bottom:12px;}
+.hero-sub{color:#333;font-size:11px;font-family:'Share Tech Mono',monospace;}
+
+/* NÚMEROS */
+.numbers-strip{display:flex;justify-content:center;gap:6px;padding:20px;flex-wrap:wrap;margin-bottom:0;}
+.num-ball{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Orbitron',monospace;font-size:12px;font-weight:700;color:#fff;border:2px solid rgba(255,255,255,0.1);}
+.num-red{background:#dc2626;}.num-blk{background:#1c1c1c;}.num-grn{background:#16a34a;border-color:#22c55e;}
+.num-gold{outline:2px solid var(--gold);outline-offset:2px;animation:gpulse 1s ease-in-out infinite;}
+
+/* FEATURES */
+.section{padding:50px 20px;max-width:800px;margin:0 auto;}
+.section-title{font-family:'Orbitron',monospace;font-size:18px;font-weight:700;letter-spacing:3px;text-align:center;margin-bottom:8px;}
+.section-title span{color:var(--green);}
+.section-sub{color:#555;text-align:center;font-size:13px;font-family:'Share Tech Mono',monospace;letter-spacing:1px;margin-bottom:32px;}
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;}
+.feature-card{background:var(--card);border:1px solid #1a1a1a;border-radius:12px;padding:16px;}
+.feature-icon{font-size:24px;margin-bottom:8px;}
+.feature-title{font-family:'Orbitron',monospace;font-size:11px;font-weight:700;color:var(--green);letter-spacing:1px;margin-bottom:6px;}
+.feature-desc{color:#666;font-size:12px;line-height:1.6;}
+
+/* ANÁLISES */
+.analyses-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;}
+.analysis-tag{background:#080808;border:1px solid #1a1a1a;border-radius:8px;padding:8px 12px;font-size:10px;font-family:'Share Tech Mono',monospace;color:#555;display:flex;align-items:center;gap:6px;}
+.analysis-tag::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--green);flex-shrink:0;}
+
+/* PLANOS */
+.plans-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:20px;}
+.plan-card{background:var(--card);border:1px solid #1a1a1a;border-radius:14px;padding:20px;text-align:center;position:relative;transition:border-color 0.2s;}
+.plan-card:hover{border-color:#22c55e33;}
+.plan-card.popular{border-color:#22c55e55;background:#050f05;}
+.plan-popular-badge{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:var(--green-dark);border:1px solid var(--green);color:#86efac;font-size:8px;font-family:'Orbitron',monospace;padding:3px 12px;border-radius:10px;letter-spacing:1px;white-space:nowrap;}
+.plan-name{font-family:'Orbitron',monospace;font-size:11px;font-weight:700;color:#888;letter-spacing:2px;margin-bottom:12px;}
+.plan-price-brl{font-family:'Orbitron',monospace;font-size:26px;font-weight:900;color:#fff;margin-bottom:2px;}
+.plan-price-usd{font-size:11px;color:#555;font-family:'Share Tech Mono',monospace;margin-bottom:16px;}
+.plan-features{list-style:none;margin-bottom:16px;}
+.plan-features li{font-size:11px;color:#666;padding:4px 0;border-bottom:1px solid #0d0d0d;font-family:'Share Tech Mono',monospace;}
+.plan-features li::before{content:'✓ ';color:var(--green);}
+.btn-comprar{width:100%;background:#14532d;border:1px solid #22c55e55;color:#86efac;border-radius:8px;padding:11px;font-family:'Orbitron',monospace;font-weight:700;font-size:10px;letter-spacing:1px;cursor:pointer;transition:all 0.2s;}
+.btn-comprar:hover{background:#166534;border-color:#22c55e;}
+
+/* MODAL CHECKOUT */
+.modal-overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.9);z-index:1000;align-items:center;justify-content:center;padding:20px;}
+.modal-overlay.show{display:flex;}
+.modal{background:#0d0d0d;border:1px solid #1a3a1a;border-radius:16px;padding:24px;width:100%;max-width:420px;max-height:90vh;overflow-y:auto;}
+.modal-title{font-family:'Orbitron',monospace;font-size:14px;font-weight:700;color:var(--green);letter-spacing:2px;margin-bottom:4px;}
+.modal-sub{font-size:9px;color:#555;font-family:'Share Tech Mono',monospace;letter-spacing:2px;margin-bottom:20px;}
+.form-lbl{font-size:8px;color:#555;letter-spacing:2px;font-family:'Share Tech Mono',monospace;margin-bottom:5px;display:block;}
+.form-inp{width:100%;background:#111;border:1px solid #222;color:#fff;border-radius:8px;padding:11px;font-size:14px;outline:none;margin-bottom:12px;font-family:'Inter',sans-serif;}
+.form-inp:focus{border-color:#22c55e44;}
+.moeda-row{display:flex;gap:8px;margin-bottom:12px;}
+.moeda-btn{flex:1;background:#111;border:1px solid #222;color:#555;border-radius:8px;padding:10px;font-family:'Orbitron',monospace;font-size:10px;cursor:pointer;letter-spacing:1px;}
+.moeda-btn.active{background:#0a1a0a;border-color:#22c55e;color:#22c55e;}
+.plano-sel{background:#080808;border:1px solid #1a3a1a;border-radius:10px;padding:12px;margin-bottom:16px;}
+.plano-sel-nome{font-family:'Orbitron',monospace;font-size:11px;color:#fff;font-weight:700;}
+.plano-sel-preco{font-family:'Orbitron',monospace;font-size:20px;color:var(--green);font-weight:900;margin-top:4px;}
+.paypal-btn{width:100%;background:#0070ba;border:none;color:#fff;border-radius:8px;padding:14px;font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:8px;}
+.paypal-btn:hover{background:#005ea6;}
+.paypal-btn:disabled{opacity:0.5;cursor:not-allowed;}
+.modal-close{float:right;background:none;border:none;color:#555;font-size:20px;cursor:pointer;padding:0;}
+.checkout-status{text-align:center;padding:20px;display:none;}
+.spinner{width:30px;height:30px;border:3px solid #1a3a1a;border-top-color:var(--green);border-radius:50%;animation:spin 0.8s linear infinite;margin:0 auto 12px;}
+.success-box{background:#050f05;border:1px solid #22c55e33;border-radius:10px;padding:16px;margin-top:12px;display:none;}
+.success-chave{color:var(--green);font-family:'Share Tech Mono',monospace;font-size:12px;word-break:break-all;line-height:1.6;margin:8px 0;}
+
+/* FAQ */
+.faq-item{border-bottom:1px solid #111;padding:16px 0;}
+.faq-q{font-size:14px;font-weight:600;cursor:pointer;display:flex;justify-content:space-between;align-items:center;}
+.faq-q:hover{color:var(--green);}
+.faq-a{color:#666;font-size:13px;line-height:1.7;margin-top:10px;display:none;}
+.faq-a.open{display:block;}
+
+/* FOOTER */
+footer{background:#050505;border-top:1px solid #0d0d0d;padding:30px 20px;text-align:center;}
+footer p{color:#333;font-size:11px;font-family:'Share Tech Mono',monospace;line-height:2;}
+
+@keyframes pulse{0%,100%{opacity:0.5}50%{opacity:1}}
+@keyframes gpulse{0%,100%{opacity:0.7}50%{opacity:1}}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">V6 <span>BLACK</span></div>
+  <a class="nav-cta" href="#planos">ASSINAR AGORA</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge"><div class="badge-dot"></div>ANÁLISE ESTATÍSTICA EM TEMPO REAL</div>
+  <h1>ROLETA V6 <span>BLACK</span><br>SIGNALS</h1>
+  <p>Sistema avançado de análise estatística para roleta com 24 critérios simultâneos. Tome decisões baseadas em dados, não em sorte.</p>
+  <a class="hero-cta" href="#planos">COMEÇAR AGORA</a>
+  <div class="hero-sub">✓ Ativação instantânea &nbsp;|&nbsp; ✓ Sem instalação &nbsp;|&nbsp; ✓ Funciona em qualquer dispositivo</div>
+</div>
+
+<!-- NÚMEROS ANIMADOS -->
+<div class="numbers-strip">
+  <div class="num-ball num-grn">0</div>
+  <div class="num-ball num-red">32</div>
+  <div class="num-ball num-blk">15</div>
+  <div class="num-ball num-red num-gold">19</div>
+  <div class="num-ball num-blk">4</div>
+  <div class="num-ball num-red">21</div>
+  <div class="num-ball num-blk">2</div>
+  <div class="num-ball num-red num-gold">25</div>
+  <div class="num-ball num-blk">17</div>
+  <div class="num-ball num-red">34</div>
+  <div class="num-ball num-blk num-gold">6</div>
+  <div class="num-ball num-red">27</div>
+</div>
+
+<!-- FEATURES -->
+<div class="section">
+  <div class="section-title">POR QUE V6 <span>BLACK</span>?</div>
+  <div class="section-sub">TECNOLOGIA ESTATÍSTICA AVANÇADA</div>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">🧠</div>
+      <div class="feature-title">24 ANÁLISES SIMULTÂNEAS</div>
+      <div class="feature-desc">Frequência, lacuna, vizinhança, terminais, dezenas, zonas, gêmeos, cruz e muito mais — tudo calculado em tempo real.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🎯</div>
+      <div class="feature-title">CICLO + GALE AUTOMÁTICO</div>
+      <div class="feature-desc">Sistema de ciclo de 10 rodadas com 2 gales integrado. O app avisa exatamente quando apostar e quando parar.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📊</div>
+      <div class="feature-title">TAXA DE ACERTO EM TEMPO REAL</div>
+      <div class="feature-desc">Acompanhe sua taxa de acerto exata, com vizinhos e Zero Spiel. Dados reais, sem enganação.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">⚡</div>
+      <div class="feature-title">SEM INSTALAÇÃO</div>
+      <div class="feature-desc">Um arquivo HTML que abre em qualquer navegador — Android, iPhone, PC, Mac. Sem app store, sem burocracia.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🔐</div>
+      <div class="feature-title">LICENÇA PROTEGIDA</div>
+      <div class="feature-desc">Chave de ativação individual vinculada ao seu dispositivo. Licença intransferível e segura.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🌍</div>
+      <div class="feature-title">FUNCIONA EM QUALQUER CASSINO</div>
+      <div class="feature-desc">Use em qualquer cassino online com roleta europeia. Entrada manual rápida ou detecção automática.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ANÁLISES -->
+<div class="section" style="padding-top:0;">
+  <div class="section-title">AS <span>24</span> ANÁLISES</div>
+  <div class="section-sub">CADA NÚMERO AVALIADO POR 24 CRITÉRIOS</div>
+  <div class="analyses-grid">
+    <div class="analysis-tag">Frequência por recência</div>
+    <div class="analysis-tag">Lacuna acumulada</div>
+    <div class="analysis-tag">Vizinhança na roda</div>
+    <div class="analysis-tag">Paridade par/ímpar</div>
+    <div class="analysis-tag">Dúzia mais fria</div>
+    <div class="analysis-tag">Setor mais frio</div>
+    <div class="analysis-tag">Terminal crescente</div>
+    <div class="analysis-tag">Terminal decrescente</div>
+    <div class="analysis-tag">Dezenas repetidas</div>
+    <div class="analysis-tag">Zona após número</div>
+    <div class="analysis-tag">Zona mais fria</div>
+    <div class="analysis-tag">Delta na roda</div>
+    <div class="analysis-tag">Coluna mais fria</div>
+    <div class="analysis-tag">Terminal frio histórico</div>
+    <div class="analysis-tag">Vai e Volta</div>
+    <div class="analysis-tag">Números repetidos</div>
+    <div class="analysis-tag">Números gêmeos</div>
+    <div class="analysis-tag">Zona que puxa zona</div>
+    <div class="analysis-tag">Trios da roda</div>
+    <div class="analysis-tag">Cavalo (par quente)</div>
+    <div class="analysis-tag">Números camuflados</div>
+    <div class="analysis-tag">Análise de cruz</div>
+    <div class="analysis-tag">Faixa baixo/alto</div>
+    <div class="analysis-tag">Número puxando zona</div>
+  </div>
+</div>
+
+<!-- PLANOS -->
+<div class="section" id="planos">
+  <div class="section-title"><span>PLANOS</span> E PREÇOS</div>
+  <div class="section-sub">ESCOLHA SEU PLANO — SEM TAXA DE ADESÃO</div>
+  <div class="plans-grid">
+    <div class="plan-card">
+      <div class="plan-name">7 DIAS</div>
+      <div class="plan-price-brl">R$ 29,90</div>
+      <div class="plan-price-usd">USD 29.90</div>
+      <ul class="plan-features">
+        <li>Acesso completo</li>
+        <li>24 análises</li>
+        <li>Chave instantânea</li>
+        <li>Suporte por email</li>
+      </ul>
+      <button class="btn-comprar" onclick="abrirCheckout('7d')">ASSINAR</button>
+    </div>
+    <div class="plan-card popular">
+      <div class="plan-popular-badge">✦ MAIS POPULAR</div>
+      <div class="plan-name">30 DIAS</div>
+      <div class="plan-price-brl">R$ 69,90</div>
+      <div class="plan-price-usd">USD 69.90</div>
+      <ul class="plan-features">
+        <li>Acesso completo</li>
+        <li>24 análises</li>
+        <li>Chave instantânea</li>
+        <li>Suporte prioritário</li>
+      </ul>
+      <button class="btn-comprar" onclick="abrirCheckout('30d')">ASSINAR</button>
+    </div>
+    <div class="plan-card">
+      <div class="plan-name">90 DIAS</div>
+      <div class="plan-price-brl">R$ 149,90</div>
+      <div class="plan-price-usd">USD 149.90</div>
+      <ul class="plan-features">
+        <li>Acesso completo</li>
+        <li>24 análises</li>
+        <li>Chave instantânea</li>
+        <li>Suporte VIP</li>
+      </ul>
+      <button class="btn-comprar" onclick="abrirCheckout('90d')">ASSINAR</button>
+    </div>
+    <div class="plan-card">
+      <div class="plan-name">1 ANO</div>
+      <div class="plan-price-brl">R$ 399,90</div>
+      <div class="plan-price-usd">USD 399.90</div>
+      <ul class="plan-features">
+        <li>Acesso completo</li>
+        <li>24 análises</li>
+        <li>Chave instantânea</li>
+        <li>Suporte VIP premium</li>
+      </ul>
+      <button class="btn-comprar" onclick="abrirCheckout('1y')">ASSINAR</button>
+    </div>
+  </div>
+</div>
+
+<!-- FAQ -->
+<div class="section">
+  <div class="section-title"><span>FAQ</span></div>
+  <div class="section-sub">PERGUNTAS FREQUENTES</div>
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">Como recebo o app após o pagamento? <span>+</span></div>
+    <div class="faq-a">Imediatamente após a confirmação do pagamento, você receberá um email em <strong>v6blacksignals@gmail.com</strong> com sua chave de ativação e o link para baixar o app. O processo é 100% automático.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">Funciona em qual dispositivo? <span>+</span></div>
+    <div class="faq-a">Funciona em qualquer dispositivo com navegador moderno — Android, iPhone, PC, Mac, tablet. É um arquivo HTML que abre no Chrome, Firefox ou Safari sem instalar nada.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">Posso usar em qualquer cassino? <span>+</span></div>
+    <div class="faq-a">Sim. O app funciona com qualquer cassino online que tenha roleta europeia. Você insere os números manualmente conforme saem na tela.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">Posso transferir minha licença para outra pessoa? <span>+</span></div>
+    <div class="faq-a">Não. As licenças são individuais e intransferíveis. Cada chave é gerada especificamente para um cliente.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">Aceita pagamento internacional? <span>+</span></div>
+    <div class="faq-a">Sim. Aceitamos PayPal com cartão de crédito/débito de qualquer país. Os preços em USD estão disponíveis no checkout.</div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p style="color:#22c55e;font-family:'Orbitron',monospace;font-size:14px;font-weight:700;letter-spacing:3px;margin-bottom:10px;">V6 BLACK SIGNALS</p>
+  <p>v6blacksignals@gmail.com</p>
+  <p style="margin-top:10px;color:#1a1a1a;">© 2025 V6 Black Signals. Todos os direitos reservados.</p>
+  <p style="color:#111;font-size:9px;margin-top:6px;">Este software é uma ferramenta de análise estatística. Não garantimos ganhos. Jogue com responsabilidade.</p>
+</footer>
+
+<!-- MODAL CHECKOUT -->
+<div class="modal-overlay" id="modalOverlay" onclick="fecharModal(event)">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px;">
+      <div>
+        <div class="modal-title">FINALIZAR COMPRA</div>
+        <div class="modal-sub">V6 BLACK SIGNALS</div>
+      </div>
+      <button class="modal-close" onclick="fecharCheckout()">✕</button>
+    </div>
+
+    <!-- Plano selecionado -->
+    <div class="plano-sel">
+      <div class="plan-name" id="ckPlanoNome">—</div>
+      <div class="plano-sel-preco" id="ckPlanoPreco">—</div>
+    </div>
+
+    <!-- Moeda -->
+    <label class="form-lbl">MOEDA</label>
+    <div class="moeda-row">
+      <button class="moeda-btn active" id="btnBRL" onclick="setMoeda('BRL',this)">🇧🇷 BRL (R$)</button>
+      <button class="moeda-btn" id="btnUSD" onclick="setMoeda('USD',this)">🌍 USD ($)</button>
+    </div>
+
+    <!-- Form -->
+    <label class="form-lbl">SEU NOME</label>
+    <input class="form-inp" id="ckNome" type="text" placeholder="Como quer ser chamado" autocomplete="name">
+    <label class="form-lbl">SEU EMAIL</label>
+    <input class="form-inp" id="ckEmail" type="email" placeholder="email@exemplo.com" autocomplete="email">
+
+    <!-- Checkout status -->
+    <div class="checkout-status" id="ckStatus">
+      <div class="spinner"></div>
+      <div style="color:#888;font-size:12px;font-family:'Share Tech Mono',monospace;" id="ckStatusTxt">Processando...</div>
+    </div>
+
+    <!-- Botão PayPal -->
+    <div id="ckBtnArea">
+      <button class="paypal-btn" onclick="pagarPayPal()">
+        <img src="https://www.paypalobjects.com/webstatic/mktg/logo/pp_cc_mark_37x23.jpg" height="20" alt="PayPal">
+        PAGAR COM PAYPAL
+      </button>
+      <div style="font-size:9px;color:#333;text-align:center;font-family:'Share Tech Mono',monospace;">🔒 Pagamento seguro via PayPal</div>
+    </div>
+
+    <!-- Sucesso -->
+    <div class="success-box" id="ckSuccess">
+      <div style="font-size:20px;text-align:center;margin-bottom:8px;">✅</div>
+      <div style="font-family:'Orbitron',monospace;font-size:12px;color:#22c55e;text-align:center;margin-bottom:8px;">PAGAMENTO CONFIRMADO!</div>
+      <div style="font-size:10px;color:#888;font-family:'Share Tech Mono',monospace;text-align:center;margin-bottom:12px;">Sua chave foi enviada para o seu email.</div>
+      <div style="font-size:8px;color:#555;letter-spacing:2px;font-family:'Share Tech Mono',monospace;margin-bottom:4px;">SUA CHAVE</div>
+      <div class="success-chave" id="ckChaveResult"></div>
+      <a id="ckDownloadBtn" href="#" style="display:block;background:#14532d;border:1px solid #22c55e;color:#86efac;text-align:center;padding:12px;border-radius:8px;text-decoration:none;font-family:'Orbitron',monospace;font-size:10px;font-weight:700;letter-spacing:1px;margin-top:10px;">⬇️ BAIXAR O APP</a>
+    </div>
+  </div>
+</div>
+
+<script>
+// Configurações — altere para sua URL do backend
+var BACKEND_URL = 'https://SEU-PROJETO.railway.app';
+var planoAtual = '30d';
+var moedaAtual = 'BRL';
+var PLANOS = {
+  '7d':  {nome:'7 Dias',   brl:'R$ 29,90', usd:'$ 29.90'},
+  '30d': {nome:'30 Dias',  brl:'R$ 69,90', usd:'$ 69.90'},
+  '90d': {nome:'90 Dias',  brl:'R$ 149,90',usd:'$ 149.90'},
+  '1y':  {nome:'1 Ano',    brl:'R$ 399,90',usd:'$ 399.90'}
+};
+
+function abrirCheckout(plano){
+  planoAtual=plano;
+  document.getElementById('modalOverlay').className='modal-overlay show';
+  atualizarPlanoDisplay();
+  document.getElementById('ckSuccess').style.display='none';
+  document.getElementById('ckBtnArea').style.display='block';
+  document.getElementById('ckStatus').style.display='none';
+}
+function fecharCheckout(){document.getElementById('modalOverlay').className='modal-overlay';}
+function fecharModal(e){if(e.target===document.getElementById('modalOverlay'))fecharCheckout();}
+
+function setMoeda(m,btn){
+  moedaAtual=m;
+  document.querySelectorAll('.moeda-btn').forEach(function(b){b.className='moeda-btn';});
+  btn.className='moeda-btn active';
+  atualizarPlanoDisplay();
+}
+function atualizarPlanoDisplay(){
+  var p=PLANOS[planoAtual];
+  document.getElementById('ckPlanoNome').textContent=p.nome;
+  document.getElementById('ckPlanoPreco').textContent=moedaAtual==='BRL'?p.brl:p.usd;
+}
+
+async function pagarPayPal(){
+  var nome=document.getElementById('ckNome').value.trim();
+  var email=document.getElementById('ckEmail').value.trim();
+  if(!nome||!email){alert('Preencha nome e email.');return;}
+  if(!email.includes('@')){alert('Email inválido.');return;}
+
+  document.getElementById('ckBtnArea').style.display='none';
+  document.getElementById('ckStatus').style.display='block';
+  document.getElementById('ckStatusTxt').textContent='Criando pedido...';
+
+  try{
+    var r=await fetch(BACKEND_URL+'/api/criar-pedido',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({plano:planoAtual,moeda:moedaAtual,nome:nome,email:email})
+    });
+    var data=await r.json();
+    if(data.erro){throw new Error(data.erro);}
+    if(data.approve_url){
+      document.getElementById('ckStatusTxt').textContent='Redirecionando para o PayPal...';
+      // Salva dados para captura após retorno
+      localStorage.setItem('v6_order',JSON.stringify({id:data.order_id,nome:nome,email:email}));
+      window.location.href=data.approve_url;
+    }
+  } catch(e){
+    document.getElementById('ckStatus').style.display='none';
+    document.getElementById('ckBtnArea').style.display='block';
+    alert('Erro: '+e.message+'. Tente novamente.');
+  }
+}
+
+// Captura pagamento após retorno do PayPal
+async function verificarRetornoPayPal(){
+  var params=new URLSearchParams(window.location.search);
+  var orderId=params.get('token');
+  if(!orderId)return;
+  var saved=JSON.parse(localStorage.getItem('v6_order')||'{}');
+  if(!saved.id||saved.id!==orderId)return;
+
+  // Abre modal e mostra processando
+  document.getElementById('modalOverlay').className='modal-overlay show';
+  document.getElementById('ckBtnArea').style.display='none';
+  document.getElementById('ckStatus').style.display='block';
+  document.getElementById('ckStatusTxt').textContent='Confirmando pagamento...';
+  document.getElementById('ckPlanoNome').textContent='Finalizando...';
+  document.getElementById('ckPlanoPreco').textContent='';
+
+  try{
+    var r=await fetch(BACKEND_URL+'/api/capturar-pagamento',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({order_id:orderId})
+    });
+    var data=await r.json();
+    if(data.sucesso){
+      localStorage.removeItem('v6_order');
+      document.getElementById('ckStatus').style.display='none';
+      document.getElementById('ckSuccess').style.display='block';
+      document.getElementById('ckChaveResult').textContent=data.chave||'Verifique seu email';
+      document.getElementById('ckDownloadBtn').href=BACKEND_URL+'/download';
+      // Limpa URL
+      window.history.replaceState({},'',window.location.pathname);
+    } else {
+      throw new Error(data.erro||'Erro ao confirmar');
+    }
+  } catch(e){
+    document.getElementById('ckStatus').style.display='none';
+    document.getElementById('ckBtnArea').style.display='block';
+    alert('Erro ao confirmar pagamento. Entre em contato: v6blacksignals@gmail.com');
+  }
+}
+
+function toggleFaq(el){
+  var a=el.nextElementSibling;
+  var span=el.querySelector('span');
+  if(a.classList.contains('open')){a.classList.remove('open');span.textContent='+';}
+  else{a.classList.add('open');span.textContent='−';}
+}
+
+// Verifica retorno do PayPal ao carregar
+window.addEventListener('load', verificarRetornoPayPal);
+</script>
+</body>
+</html>
